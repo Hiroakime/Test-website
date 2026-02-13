@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YIPPIEEEE 🎉</title>
+    <style>
+      html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Arial;background:linear-gradient(180deg,#fff7f9,#ffeef6);display:flex;align-items:center;justify-content:center}
+      .wrap{max-width:1000px;padding:28px;border-radius:16px;text-align:center}
+      h1{font-size:64px;color:#de1b60;margin:8px 0}
+      .gifs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+      .gifs img{width:220px;height:160px;object-fit:cover;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.08)}
+      #confetti{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
+      .desc{color:#7b0a2a;margin-top:6px}
+    </style>
+  </head>
+  <body>
+    <canvas id="confetti"></canvas>
+    <div class="wrap">
+      <h1>YIPPIEEEE 🎉</h1>
+      <div class="desc">You said yes! Here's some happy kitties and confetti.</div>
+      <div class="gifs">
+        <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="cat1">
+        <img src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif" alt="cat2">
+        <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="cat3">
+      </div>
+    </div>
+    <script>
+      // Simple confetti
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      let W = canvas.width = innerWidth;
+      let H = canvas.height = innerHeight;
+      window.addEventListener('resize', ()=>{W=canvas.width=innerWidth;H=canvas.height=innerHeight});
+
+      function rand(min,max){return Math.random()*(max-min)+min}
+      const colors=['#ff4d89','#ffb2d0','#ff7bb3','#ffd166','#9be7ff','#c3f584'];
+      const pieces = [];
+      function spawnConfetti(count=150){
+        for(let i=0;i<count;i++){
+          pieces.push({x:rand(0,W),y:rand(-H,0),w:rand(6,12),h:rand(8,18),vx:rand(-2,2),vy:rand(2,6),angle:rand(0,360),color:colors[Math.floor(Math.random()*colors.length)],rot:rand(-0.1,0.1)})
+        }
+      }
+      function update(){
+        ctx.clearRect(0,0,W,H);
+        for(let i=pieces.length-1;i>=0;i--){
+          const p = pieces[i];
+          p.x += p.vx; p.y += p.vy; p.angle += p.rot; p.vy += 0.03;
+          ctx.save();
+          ctx.translate(p.x,p.y); ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+          ctx.restore();
+          if(p.y > H + 40){pieces.splice(i,1)}
+        }
+        requestAnimationFrame(update);
+      }
+      spawnConfetti(180);
+      update();
+      // stop spawning after a bit
+      setTimeout(()=>spawnConfetti(60), 900);
+    </script>
+  </body>
+</html>

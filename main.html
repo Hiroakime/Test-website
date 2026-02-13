@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Will you be my valentine?</title>
+		<style>
+			:root{--pink:#ff5d8f;--bg1:#ffedf0;--bg2:#ffe6f5}
+			html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Arial;background:linear-gradient(135deg,var(--bg1),var(--bg2));}
+			.stage{height:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+			.card{width:min(920px,92%);text-align:center;padding:48px;border-radius:20px;background:rgba(255,255,255,0.6);backdrop-filter:blur(6px);box-shadow:0 10px 40px rgba(0,0,0,0.08)}
+			h1{font-size:48px;margin:6px 0;color:#7b0a2a;letter-spacing:0.6px}
+			.subtitle{color:#b53b64;margin-bottom:22px;font-size:18px}
+			.btns{display:flex;gap:20px;justify-content:center;margin-top:18px}
+			button{padding:14px 28px;border-radius:999px;border:0;font-weight:700;cursor:pointer;transition:transform 220ms ease,box-shadow 220ms ease,background 220ms}
+			#yes{background:linear-gradient(90deg,#ff7bb3,#ff4d89);color:white;font-size:18px;box-shadow:0 8px 30px rgba(255,93,143,0.22)}
+			#no{background:#fff;color:#ff4d89;border:2px solid #ffb2d0;font-size:18px}
+			#no:hover{transform:scale(1.05)}
+			.heart{position:absolute;width:18px;height:18px;background:linear-gradient(45deg,#ff4d89,#ffb2d0);transform:rotate(45deg);left:50%;top:50%;opacity:0.95}
+			.heart:before,.heart:after{content:"";position:absolute;width:18px;height:18px;background:inherit;border-radius:50%}
+			.heart:before{top:-9px;left:0}
+			.heart:after{left:9px;top:0}
+			@keyframes floatUp{0%{transform:translateY(0) scale(0.9);opacity:1}100%{transform:translateY(-480px) scale(1.15);opacity:0}}
+			/* small responsive */
+			@media(max-width:520px){h1{font-size:32px}button{padding:12px 20px}}
+		</style>
+	</head>
+	<body>
+		<div class="stage">
+			<div class="card">
+				<h1>Will you be my valentine? <span style="color:var(--pink)">❤</span></h1>
+				<div class="subtitle">Choose wisely. 💌</div>
+				<div class="btns">
+					<button id="yes">Yes</button>
+					<button id="no">No</button>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			// Floating heart spawner
+			const stage = document.querySelector('.stage');
+			function spawnHeart(){
+				const h = document.createElement('div');
+				h.className = 'heart';
+				const size = Math.random()*22 + 12;
+				h.style.width = size + 'px';
+				h.style.height = size + 'px';
+				h.style.left = Math.random()*100 + '%';
+				h.style.bottom = '-40px';
+				h.style.opacity = Math.random()*0.6 + 0.4;
+				h.style.background = `linear-gradient(45deg, rgba(255,93,143,0.95), rgba(255,178,208,0.95))`;
+				h.style.transform = 'rotate(45deg)';
+				h.style.pointerEvents = 'none';
+				h.style.position = 'absolute';
+				h.style.animation = `floatUp ${6 + Math.random()*4}s linear forwards`;
+				stage.appendChild(h);
+				setTimeout(()=>h.remove(), 11000);
+			}
+			setInterval(spawnHeart, 550);
+
+			// Buttons behavior
+			const yes = document.getElementById('yes');
+			const no = document.getElementById('no');
+			let yesScale = 1;
+			no.addEventListener('click', ()=>{
+				// enlarge yes button
+				yesScale *= 1.18;
+				yes.style.transform = `scale(${yesScale})`;
+				// nudge the no button around (playful)
+				no.style.position = 'relative';
+				no.style.left = (Math.random()*140 - 70) + 'px';
+				no.style.top = (Math.random()*20 - 10) + 'px';
+				// small pulse on yes
+				yes.style.boxShadow = '0 14px 40px rgba(255,93,143,0.28)';
+				setTimeout(()=>yes.style.boxShadow = '', 300);
+			});
+
+			yes.addEventListener('click', ()=>{
+				// fun pre-redirect animation
+				yes.disabled = true;
+				yes.textContent = 'YAY!';
+				yes.style.transform = 'scale(1.12)';
+				setTimeout(()=> location.href = 'index.html', 700);
+			});
+		</script>
+	</body>
+</html>
+
